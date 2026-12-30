@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-or-bg: #0a0e12;
+  --color-or-surface: #11161d;
+  --color-or-surface-alt: #151c25;
+  --color-or-border: #1e2835;
+  --color-or-border-strong: #2b3849;
+  --color-or-text: #e2e8f0;
+  --color-or-muted: #8b99ab;
+  --color-or-dim: #5c6b7e;
+
+  --color-ecg: #22c55e;
+  --color-art: #ef4444;
+  --color-pleth: #06b6d4;
+  --color-capno: #facc15;
+  --color-depth: #a78bfa;
+  --color-paw: #f59e0b;
+  --color-flow: #38bdf8;
+  --color-vol: #34d399;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    background-color: #0a0e12;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Precision dark scrollbars for log & drawer */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0e12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #253140;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #364659;
+  }
+
+  /* Custom compact OR range slider */
+  input[type="range"].or-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: #1e2835;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].or-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: #cbd5e1;
+    border: 1px solid #0a0e12;
+    cursor: pointer;
+    transition: background-color 120ms ease, transform 120ms ease;
+  }
+  input[type="range"].or-slider::-webkit-slider-thumb:hover {
+    background: #f8fafc;
+    transform: scale(1.1);
+  }
+  input[type="range"].or-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 2px #06b6d4;
+  }
+  input[type="range"].or-slider:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  input[type="range"].or-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: #cbd5e1;
+    border: 1px solid #0a0e12;
+    cursor: pointer;
+  }
+}
